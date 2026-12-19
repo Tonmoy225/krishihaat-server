@@ -28,12 +28,9 @@ export async function updateCrop(req, res, next) {
   }
 }
 
-export async function deleteCrop(req, res, next) {
-  try {
-    const crop = await cropService.deleteCrop(req.params.id);
-    if (!crop) return res.status(404).send({ message: 'Crop not found' });
-    res.send({ message: 'Crop deleted' });
-  } catch (err) {
-    next(err);
+export async function deleteCrop(id) {
+  if (await Batch.exists({ cropId: id })) {
+    throw httpError(409, 'This crop is used by a batch. Deactivate it instead.');
   }
+  return Crop.findByIdAndDelete(id);
 }

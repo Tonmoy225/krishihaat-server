@@ -8,7 +8,8 @@
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
     "seed": "node src/seeds/seed.js",
-    "make-admin": "node src/seeds/makeAdmin.js"
+    "make-admin": "node src/seeds/makeAdmin.js",
+    "seed:batches": "node src/seeds/batches.seed.js"
   },
   "keywords": [],
   "author": "",
