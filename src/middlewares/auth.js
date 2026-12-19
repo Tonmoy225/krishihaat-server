@@ -22,7 +22,7 @@ export async function verifyToken(req, res, next) {
 // Role mile na gele 403. Email shobsomoy token theke, body/url theke na
 const checkRole = (role) => async (req, res, next) => {
   try {
-    const user = await User.findOne({ email: req.user.email });
+    const user = await User.findOne({ email: req.user.email }).lean();
     if (!user || user.role !== role) return res.status(403).send({ message: 'Forbidden' });
     req.dbUser = user;
     next();
