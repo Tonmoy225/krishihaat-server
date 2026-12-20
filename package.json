@@ -9,7 +9,8 @@
     "start": "node src/server.js",
     "seed": "node src/seeds/seed.js",
     "make-admin": "node src/seeds/makeAdmin.js",
-    "seed:batches": "node src/seeds/batches.seed.js"
+    "seed:batches": "node src/seeds/batches.seed.js",
+    "verify-operator": "node src/seeds/verifyOperator.js"
   },
   "keywords": [],
   "author": "",
@@ -20,7 +21,8 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "jose": "^6.3.1",
-    "mongoose": "^9.13.6"
+    "mongoose": "^9.13.6",
+    "sslcommerz-lts": "^1.2.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
