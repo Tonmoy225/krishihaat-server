@@ -1,17 +1,19 @@
 import { Router } from 'express';
-import cropRoutes from './modules/crop/crop.route.js';
-import userRoutes from './modules/user/user.route.js';
-import batchRoutes from './modules/batch/batch.route.js';
-import orderRoutes from './modules/order/order.route.js';
-import paymentRoutes from './modules/payment/payment.route.js';
+import * as service from './admin.service.js';
+import { verifyToken, verifyAdmin } from '../../middlewares/auth.js';
+import { asyncHandler } from '../../utils/asyncHandler.js';
 
 const router = Router();
 
-router.use('/crops', cropRoutes);
-router.use('/users', userRoutes);
-router.use('/batches', batchRoutes);
-router.use('/orders', orderRoutes);
-router.use('/payment', paymentRoutes);
-router.use('/payments', paymentRoutes);
+// Ei router er shob route admin only
+router.use(verifyToken, verifyAdmin);
+
+router.get('/stats', asyncHandler(async (req, res) => res.send(await service.getAdminStats())));
+router.get('/users', asyncHandler(async (req, res) => res.send(await service.getUsers(req.query.role))));
+router.patch('/users/:id/verify', asyncHandler(async (req, res) => {
+  res.send(await service.setVerified(req.params.id, req.body.isVerified));
+}));
+router.get('/batches', asyncHandler(async (req, res) => res.send(await service.getAllBatches(req.query.status))));
+router.get('/payments', asyncHandler(async (req, res) => res.send(await service.getAllPayments(req.query.status))));
 
 export default router;
