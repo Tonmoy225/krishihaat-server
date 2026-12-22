@@ -10,7 +10,10 @@
     "seed": "node src/seeds/seed.js",
     "make-admin": "node src/seeds/makeAdmin.js",
     "seed:batches": "node src/seeds/batches.seed.js",
-    "verify-operator": "node src/seeds/verifyOperator.js"
+    "verify-operator": "node src/seeds/verifyOperator.js",
+    "seed:accounts": "node src/seeds/accounts.seed.js",
+    "seed:orders": "node src/seeds/orders.seed.js",
+    "seed:all": "npm run seed && npm run seed:accounts && npm run seed:batches && npm run seed:orders"
   },
   "keywords": [],
   "author": "",
