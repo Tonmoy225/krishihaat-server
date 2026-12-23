@@ -1,6 +1,6 @@
 # KrishiHaat Server
 
-Express + MongoDB (Mongoose) API for KrishiHaat. Client repo: <client repo link>. Live API: <https://your-server.vercel.app>
+Express + MongoDB (Mongoose) API for KrishiHaat. Client repo: <client repo link>. Live API: https://krishihaat-server-omega.vercel.app/
 
 ## Modules
 crop, batch, order, payment (SSLCommerz), user, operator (stats), admin, ai (Gemini). Each module has its own route, controller, service and model.
