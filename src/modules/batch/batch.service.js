@@ -15,11 +15,11 @@ export async function listBatches(q) {
   const filter = { status: 'open' };
 
   // special character bad diye nilam, jate regex vange na
-  const search = String(q.search || '').trim().replace(/[^\\p{L}\\p{N} ]/gu, '');
+  const search = String(q.search || '').replace(/[^\p{L}\p{N} ]/gu, '').trim();
   if (search) {
-    const regex = new RegExp(search, 'i');
-    filter.$or = [{ title: regex }, { cropName: regex }];
-  }
+  const regex = new RegExp(search, 'i');
+  filter.$or = [{ title: regex }, { cropName: regex }];
+}
   if (q.category) filter.category = String(q.category);
   if (q.district) filter.district = String(q.district);
   if (q.available === 'true') filter.availableKg = { $gt: 0 };
